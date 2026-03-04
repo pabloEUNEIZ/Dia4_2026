@@ -70,7 +70,8 @@ public class PracticaSequence : MonoBehaviour
         {
             obj.transform.position = Vector3.Lerp(from, to, elapsed / duration);
             elapsed += Time.deltaTime;
-            yield return null; // Espera al siguiente frame
+            yield return null; // Espera al siguiente frame. Evitar que el bucle while se ejecute a toda velocidad en un solo instante
+            //Sin esa línea, el while intentaría terminar la animación completa en millonésimas de segundo, congelando el juego hasta acabar
         }
         obj.transform.position = to;
     }
@@ -82,7 +83,7 @@ public class PracticaSequence : MonoBehaviour
         {
             obj.transform.rotation = Quaternion.Slerp(from, to, elapsed / duration);
             elapsed += Time.deltaTime;
-            yield return null; // Espera al siguiente frame
+            yield return null;
         }
         obj.transform.rotation = to;
     }
